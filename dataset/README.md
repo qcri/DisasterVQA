@@ -39,28 +39,42 @@ The benchmark dataset contains **4,405 QA pairs** across **1,395 unique disaster
 
 ## disasterVQA_allmodel_judge_outputs.json
 
-Pre-computed, judge-processed outputs from all seven models evaluated in the paper. This file is the direct input to the evaluation scripts in `evaluation/` and lets you reproduce the paper's results without re-running inference or the judge.
+Pre-computed, judge-processed outputs from all seven models evaluated in the paper, enriched with geographic region and humanitarian category classification. This file is the direct input to all evaluation scripts in `evaluation/`.
 
 ### Entry schema
-
-Each entry corresponds to one QA pair and contains all metadata fields from `disasterVQA_dataset.json` plus one key per model holding that model's judged answer:
 
 ```json
 {
   "id": "...",
   "image_id": "...",
   "image_path": "...",
+  "region": "North America | South Asia | Europe | ...",
+  "disaster_type": "...",
+  "dataset_source": "...",
   "question_type": "Yes/No | Multiple-Choice | Open-Ended",
   "question": "...",
   "groundtruth_answer": "...",
-  "choices": {},
-  "gpt-4o":       "Yes",
-  "gpt-4o-mini":  "No",
-  "llama3.2-11b": ["A"],
-  "mistral-small": {"decision": "Right", "answer": "flooding"},
-  ...
+  "choices": {"A": "...", "B": "...", "C": "...", "D": "..."},
+  "benchmarking_answers": {
+    "gpt-4.1-mini":  "Yes",
+    "gpt-4o-mini":   "No",
+    "llama3.2-11b":  ["A", "B"],
+    "mistral-small": {"decision": "Right", "answer": "flooding"},
+    "molmo-7b-d":    "Yes",
+    "pixtral":       ["A"],
+    "qwen-2.5-vl":   {"decision": "Wrong", "answer": "fire"}
+  },
+  "llm_classification": {
+    "tier": "situational_awareness",
+    "category_id": "SA-2",
+    "category_name": "Built Environment Damage",
+    "confidence": 1.0,
+    "rationale": "..."
+  }
 }
 ```
+
+`choices` is only present for Multiple-Choice entries.
 
 Judged answer types by question type:
 
@@ -69,3 +83,21 @@ Judged answer types by question type:
 | Yes/No | string | `"Yes"` |
 | Multiple-Choice | list of letters | `["A", "C"]` |
 | Open-Ended | dict with decision + answer phrase | `{"decision": "Right", "answer": "fire"}` |
+
+Humanitarian categories in `llm_classification.category_name`:
+
+| Category |
+|---|
+| Built Environment Damage |
+| Hazard Type & Severity |
+| Population & Asset Exposure |
+| Other Useful Information |
+| Access & Inaccessibility |
+| Water & Flood Characteristics |
+| Movement Restrictions & Controls |
+| Utilities Status & Damage |
+| Environmental/Terrain Context |
+| Search and Rescue |
+| Debris Clearance & Earthmoving |
+| Firefighting |
+
