@@ -4,23 +4,41 @@ Raw model responses contain formatting noise (markdown fences, extra text, etc.)
 
 ## Input format
 
-The judge expects a single JSON array where each entry represents one question and contains one key per model with that model's raw output. This is the format produced by merging the per-model outputs from `inference/`.
+Each inference script in `inference/` writes one JSON array where every entry looks like this:
+
+```json
+{
+  "image_path": "DisasterVQA/MEDIC/img001.jpg",
+  "question": "Is there visible flooding?",
+  "question_type": "Yes/No",
+  "disaster_type": "flood",
+  "groundtruth_answer": "Yes",
+  "Model_answer": "{\"Model_answer\": \"Yes, there is visible flooding.\"}"
+}
+```
+
+Before running the judge you must **merge** all per-model files into a single JSON array. In the merged file each entry must have:
+
+- All fields from `disasterVQA_dataset.json` for that question (`id`, `image_id`, `image_path`, `question`, `question_type`, `groundtruth_answer`, `choices`)
+- One key per model — named after the model — whose value is the raw `Model_answer` string from that model's inference output
 
 ```json
 [
   {
-    "id": "q001",
-    "image_id": "img_001",
+    "id": "imgq-1",
+    "image_id": "img-1",
     "image_path": "DisasterVQA/MEDIC/img001.jpg",
     "question_type": "Yes/No",
     "question": "Is there visible flooding?",
     "groundtruth_answer": "Yes",
     "choices": {},
-    "gpt-4o": "{\"Model_answer\": \"Yes, there is visible flooding.\"}",
-    "llama3.2": "```json\n{\"Model_answer\": \"Yes\"}\n```"
+    "gpt-4o-mini": "{\"Model_answer\": \"Yes, there is visible flooding.\"}",
+    "llama3.2-11b": "```json\n{\"Model_answer\": \"Yes\"}\n```"
   }
 ]
 ```
+
+The judge identifies model keys as any key not in the reserved set: `id`, `image_id`, `image_path`, `question`, `question_type`, `disaster_type`, `groundtruth_answer`, `choices`.
 
 ## Output format
 
