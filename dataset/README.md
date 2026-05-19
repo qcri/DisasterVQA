@@ -33,13 +33,13 @@ The benchmark dataset contains **4,405 QA pairs** across **1,395 unique disaster
 
 | Source dataset | Images | QA pairs |
 |---|---|---|
-| MEDIC | 400 | 1,685 |
-| Incidents1M | 150 | 1,423 |
-| CrisisMMD | 318 | 1,297 |
+| MEDIC | 600 | 1,685 |
+| Incidents1M | 377 | 1,423 |
+| CrisisMMD | 418 | 1,297 |
 
 ## disasterVQA_allmodel_judge_outputs.json
 
-Pre-computed, judge-processed outputs from all eight models evaluated in the paper. This file is the direct input to the evaluation scripts in `evaluation/` and lets you reproduce the paper's results without re-running inference or the judge.
+Pre-computed, judge-processed outputs from all seven models evaluated in the paper. This file is the direct input to the evaluation scripts in `evaluation/` and lets you reproduce the paper's results without re-running inference or the judge.
 
 ### Entry schema
 
@@ -69,13 +69,3 @@ Judged answer types by question type:
 | Yes/No | string | `"Yes"` |
 | Multiple-Choice | list of letters | `["A", "C"]` |
 | Open-Ended | dict with decision + answer phrase | `{"decision": "Right", "answer": "fire"}` |
-
-## Images
-
-The images are **not** included in this repository due to their size (868 files, ~350 MB). Download them from the original sources:
-
-- **MEDIC**: https://crisisnlp.qcri.org/medic
-- **CrisisMMD**: https://crisisnlp.qcri.org/crisismmd
-- **Incidents1M**: https://incidents1m.csail.mit.edu
-
-After downloading, update the `image_path` values in `disasterVQA_dataset.json` to point to your local copies, or place them in a `DisasterVQA/` folder that mirrors the paths already recorded in the JSON.
