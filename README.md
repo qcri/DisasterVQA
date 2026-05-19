@@ -16,10 +16,6 @@
 
 <img src="figures/sample-images-figure.png" width="100%"/>
 
-<br>
-
-<img src="figures/overall-results-heatmap.png" width="100%"/>
-
 </div>
 
 ---
@@ -167,6 +163,16 @@ python evaluation/evaluate_by_humanitarian_category.py \
     --excel  results/metrics_by_humanitarian_category.xlsx \
     --csv    results/metrics_by_humanitarian_category.csv
 ```
+
+---
+
+## Results
+
+Overall per-model performance across all question types. Full breakdowns by geographic region and humanitarian category are available via the scripts in [`evaluation/`](evaluation/).
+
+<div align="center">
+<img src="figures/overall-results-heatmap.png" width="750"/>
+</div>
 
 ---
 
