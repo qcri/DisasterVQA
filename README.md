@@ -192,6 +192,12 @@ Overall per-model performance across all question types.
 <img src="figures/regional_performance_heatmaps.png" width="100%"/>
 </div>
 
+**Error analysis**
+
+<div align="center">
+<img src="figures/error-analysis.png" width="100%"/>
+</div>
+
 To reproduce these results, see the scripts in [`evaluation/`](evaluation/).
 
 ---
