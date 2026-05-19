@@ -1,17 +1,17 @@
 """
 Per-model, per-geographic-region evaluation for the DisasterVQA benchmark.
 
-Infers the geographic region from the image path using keyword matching,
-then computes for each model and each region:
+Reads the region directly from the `region` field of each entry and computes
+for each model and each region:
   - Yes/No accuracy
   - Open-Ended accuracy
   - Multiple-Choice micro precision, recall, and F1
 
-Writes an Excel file with one sheet per model.
+Model predictions are read from the `benchmarking_answers` field of each entry.
 
 Usage:
     python evaluate_by_region.py \
-        --input  outputs/judged/all_models_judged.json \
+        --input  dataset/disasterVQA_allmodel_judge_outputs.json \
         --output results/metrics_by_region.xlsx
 """
 
@@ -23,43 +23,10 @@ from collections import Counter, defaultdict
 
 import pandas as pd
 
-# Maps a keyword found in the image path to a geographic region.
-REGION_MAP = {
-    "california":       "North America (West Coast)",
-    "srilanka":         "South Asia",
-    "mexico":           "North America (South-west)",
-    "iraq":             "Middle East",
-    "harvey":           "North America (South-Central)",
-    "irma":             "North America (South-east)",
-    "maria":            "North America (Caribbean)",
-    "nepal":            "South Asia",
-    "chennai":          "South Asia",
-    "yemen":            "Middle East",
-    "chile":            "South America (West)",
-    "greece":           "South Europe",
-    "florence":         "North America (East Coast)",
-    "michael":          "North America (South-Central)",
-    "kerala":           "South Asia",
-    "paris":            "West Europe",
-    "jonas":            "North America (East Coast)",
-    "syria":            "Middle East",
-    "terremotoitalia":  "South Europe",
-    "mangkhut":         "South-east Asia",
-    "ukraine":          "East Europe",
-    "hurricanesandy":   "North America (East Coast)",
-    "accrafloods":      "West Africa",
-    "hurricanemathew":  "North America (South-east)",
-    "earthquakenepal":  "South Asia",
-    "sandydamage":      "North America (East Coast)",
-    "ecuador":          "South America (North-west)",
-    "mathew":           "North America (South-east)",
-    "ruby":             "South-east Asia",
-}
-
 
 def parse_args():
     p = argparse.ArgumentParser(description="Per-model, per-region DisasterVQA evaluation.")
-    p.add_argument("-i", "--input", required=True, help="Judged outputs JSON.")
+    p.add_argument("-i", "--input", required=True, help="Judge outputs JSON.")
     p.add_argument("-o", "--output", default="metrics_by_region.xlsx", help="Output Excel file.")
     return p.parse_args()
 
@@ -73,18 +40,8 @@ def load_data(path):
         sys.exit(1)
 
 
-def discover_models(entry):
-    reserved = {"id", "image_id", "image_path", "question", "question_type",
-                "disaster_type", "groundtruth_answer", "choices", "dataset_source"}
-    return [k for k in entry.keys() if k not in reserved]
-
-
-def region_from_path(path):
-    p = path.lower()
-    for keyword, region in REGION_MAP.items():
-        if keyword in p:
-            return region
-    return "Other"
+def discover_models(data):
+    return list((data[0].get("benchmarking_answers") or {}).keys())
 
 
 def eval_yes_no(pred, gt):
@@ -112,7 +69,7 @@ def main():
         logging.error("Input JSON must be a non-empty list.")
         sys.exit(1)
 
-    models = discover_models(data[0])
+    models = discover_models(data)
     logging.info("Detected %d models: %s", len(models), models)
 
     region_total = Counter()
@@ -128,12 +85,13 @@ def main():
     for rec in data:
         qtype = rec.get("question_type", "").strip().lower()
         gt = rec.get("groundtruth_answer")
-        region = region_from_path(rec.get("image_path", ""))
+        region = rec.get("region") or "N/A"
         region_total[region] += 1
 
+        ba = rec.get("benchmarking_answers") or {}
         for m in models:
+            pred = ba.get(m)
             c = region_model_metrics[m][region]
-            pred = rec.get(m)
 
             if qtype == "yes/no":
                 c["yes_total"] += 1
