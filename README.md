@@ -174,11 +174,23 @@ Overall per-model performance across all question types.
 <img src="figures/overall-results-heatmap.png" width="750"/>
 </div>
 
-Additional result heatmaps broken down by slice:
+**By humanitarian category**
 
-- [By humanitarian category](figures/category_heatmaps_models_v2.pdf)
-- [By disaster type](figures/disaster_type_performance_heatmaps_v2.pdf)
-- [By geographic region](figures/regional_performance_heatmaps.pdf)
+<div align="center">
+<img src="figures/category_heatmaps_models.png" width="100%"/>
+</div>
+
+**By disaster type**
+
+<div align="center">
+<img src="figures/disaster_type_performance_heatmaps.png" width="100%"/>
+</div>
+
+**By geographic region**
+
+<div align="center">
+<img src="figures/regional_performance_heatmaps.png" width="100%"/>
+</div>
 
 To reproduce these results, see the scripts in [`evaluation/`](evaluation/).
 
