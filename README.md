@@ -59,10 +59,14 @@ DisasterVQA/
 ├── judge/                      # LLM-as-judge post-processing
 │   ├── judge_postprocess.py
 │   └── README.md
+├── classification/             # Humanitarian category classification
+│   ├── classify_humanitarian.py
+│   ├── taxonomy.json
+│   └── README.md
 └── evaluation/                 # Evaluation scripts
-    ├── evaluate_overall.py
     ├── evaluate_by_question_type.py
     ├── evaluate_by_region.py
+    ├── evaluate_by_humanitarian_category.py
     └── README.md
 ```
 
@@ -71,6 +75,10 @@ DisasterVQA/
 ---
 
 ## Quick Start
+
+> **Skip to step 4** if you want to use the pre-computed outputs already in `dataset/disasterVQA_allmodel_judge_outputs.json`.
+>
+> **Pipeline:** `inference/` → `judge/` → `classification/` → `evaluation/`
 
 ### 1. Install dependencies
 
@@ -109,23 +117,41 @@ python judge/judge_postprocess.py \
     --deployment-name <your-deployment-name>
 ```
 
-### 4. Evaluate
+See [judge/README.md](judge/README.md) for details on the expected input format.
+
+### 4. Classify humanitarian categories
+
+Assign each QA entry a humanitarian response category using the taxonomy in `classification/taxonomy.json`:
 
 ```bash
-# Overall and per-question-type / per-disaster-type metrics
-python evaluation/evaluate_overall.py \
-    --input  outputs/all_models_judged.json \
-    --output results/evaluation_overall.xlsx
+python classification/classify_humanitarian.py \
+    --input      outputs/all_models_judged.json \
+    --output     dataset/disasterVQA_allmodel_judge_outputs.json \
+    --deployment <your-deployment-name> \
+    --endpoint   <your-azure-endpoint> \
+    --api-key    <your-api-key>
+```
 
+See [classification/README.md](classification/README.md) for the full taxonomy and optional flags.
+
+### 5. Evaluate
+
+```bash
 # Per-model metrics by question type (accuracy, precision, recall, F1)
 python evaluation/evaluate_by_question_type.py \
-    --input  outputs/all_models_judged.json \
+    --input  dataset/disasterVQA_allmodel_judge_outputs.json \
     --output results/metrics_by_question_type.xlsx
 
 # Per-model metrics by geographic region
 python evaluation/evaluate_by_region.py \
-    --input  outputs/all_models_judged.json \
+    --input  dataset/disasterVQA_allmodel_judge_outputs.json \
     --output results/metrics_by_region.xlsx
+
+# Per-model metrics by humanitarian category
+python evaluation/evaluate_by_humanitarian_category.py \
+    --input  dataset/disasterVQA_allmodel_judge_outputs.json \
+    --excel  results/metrics_by_humanitarian_category.xlsx \
+    --csv    results/metrics_by_humanitarian_category.csv
 ```
 
 ---
