@@ -1,12 +1,26 @@
-# DisasterVQA: A Visual Question Answering Benchmark Dataset for Disaster Scenes 🌍
+<div align="center">
 
-**DisasterVQA** is a multimodal visual question answering benchmark for disaster response, introduced at ICWSM 2026. It contains 4,405 QA pairs across 1,395 disaster images drawn from three public datasets (MEDIC, CrisisMMD, Incidents1M), covering nine disaster categories and three question types.
+# DisasterVQA 🌍
+
+### A Visual Question Answering Benchmark Dataset for Disaster Scenes
+
+*Introduced at ICWSM 2026 &nbsp;·&nbsp; 4,405 QA pairs &nbsp;·&nbsp; 1,395 images &nbsp;·&nbsp; 7 models evaluated*
 
 [![Paper](https://img.shields.io/badge/arXiv-2601.13839-b31b1b.svg)](https://arxiv.org/abs/2601.13839)
 [![Dataset](https://img.shields.io/badge/🤗%20Dataset-DisasterVQA-yellow)](https://huggingface.co/datasets/QCRI/DisasterVQA)
 [![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.18365212-blue)](https://zenodo.org/records/18365212)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![ICWSM 2026](https://img.shields.io/badge/ICWSM-2026-green)](https://www.icwsm.org/2026/)
+
+<br>
+
+<img src="Figure-Sample-Images.png" width="100%"/>
+
+<br>
+
+<img src="overall-results-heatmap.png" width="100%"/>
+
+</div>
 
 ---
 
