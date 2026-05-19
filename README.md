@@ -168,11 +168,19 @@ python evaluation/evaluate_by_humanitarian_category.py \
 
 ## Results
 
-Overall per-model performance across all question types. Full breakdowns by geographic region and humanitarian category are available via the scripts in [`evaluation/`](evaluation/).
+Overall per-model performance across all question types.
 
 <div align="center">
 <img src="figures/overall-results-heatmap.png" width="750"/>
 </div>
+
+Additional result heatmaps broken down by slice:
+
+- [By humanitarian category](figures/category_heatmaps_models_v2.pdf)
+- [By disaster type](figures/disaster_type_performance_heatmaps_v2.pdf)
+- [By geographic region](figures/regional_performance_heatmaps.pdf)
+
+To reproduce these results, see the scripts in [`evaluation/`](evaluation/).
 
 ---
 
