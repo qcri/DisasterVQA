@@ -8,30 +8,6 @@ pip install pandas openpyxl
 
 ---
 
-## evaluate_overall.py
-
-Computes dataset-level statistics across all models.
-
-**Output sheets:**
-
-| Sheet | Contents |
-|---|---|
-| `ByType_AllCorrect` | % of questions all models answered correctly, by question type |
-| `Overall_AllCorrect` | Overall % correct by all models |
-| `Type_Distribution` | Count and % of each question type |
-| `ByDisaster_AllCorrect` | % correct by all models, broken down by disaster category |
-| `ByType_MostCorrect` | % correct by ≥ N−2 models, by question type |
-| `Overall_MostCorrect` | Overall % correct by ≥ N−2 models |
-| `ByDisaster_MostCorrect` | % correct by ≥ N−2 models, by disaster category |
-
-```bash
-python evaluation/evaluate_overall.py \
-    --input  outputs/all_models_judged.json \
-    --output results/evaluation_overall.xlsx
-```
-
----
-
 ## evaluate_by_question_type.py
 
 Computes per-model metrics broken down by question type.
@@ -46,7 +22,7 @@ Computes per-model metrics broken down by question type.
 
 ```bash
 python evaluation/evaluate_by_question_type.py \
-    --input  outputs/all_models_judged.json \
+    --input  dataset/disasterVQA_allmodel_judge_outputs.json \
     --output results/metrics_by_question_type.xlsx
 ```
 
@@ -60,6 +36,29 @@ Computes per-model metrics broken down by geographic region. Region is inferred 
 
 ```bash
 python evaluation/evaluate_by_region.py \
-    --input  outputs/all_models_judged.json \
+    --input  dataset/disasterVQA_allmodel_judge_outputs.json \
     --output results/metrics_by_region.xlsx
+```
+
+---
+
+## evaluate_by_humanitarian_category.py
+
+Computes per-model metrics broken down by humanitarian category, inferred from the `llm_classification` field in each entry.
+
+**Output:** An Excel workbook with an `All_Models` summary sheet (wide format, all models side by side) and one sheet per model, plus a wide CSV.
+
+**Metrics per category:**
+
+| Question type | Metric |
+|---|---|
+| Yes/No | Accuracy |
+| Open-Ended | Accuracy |
+| Multiple-Choice | Micro Precision, Recall, F1 |
+
+```bash
+python evaluation/evaluate_by_humanitarian_category.py \
+    --input  dataset/disasterVQA_allmodel_judge_outputs.json \
+    --excel  results/metrics_by_humanitarian_category.xlsx \
+    --csv    results/metrics_by_humanitarian_category.csv
 ```
