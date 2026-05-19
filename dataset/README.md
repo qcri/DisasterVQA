@@ -11,17 +11,21 @@ The benchmark dataset contains **4,405 QA pairs** across **1,395 unique disaster
   "id": "unique entry identifier",
   "image_id": "source image identifier",
   "image_path": "relative path to the image file",
-  "dataset_source": "MEDIC | CrisisMMD | Incidents1M",
+  "dataset_source": "medic | crisismmd | incidents1m",
   "disaster_type": "earthquake | flood | hurricane | fire | accidents | storm | wildfire | landslide | other",
+  "region": "North America | South Asia | Europe | ... | null",
   "question_type": "Yes/No | Multiple-Choice | Open-Ended",
   "question": "the question text",
   "groundtruth_answer": "Yes/No string | list of correct choice letters | list of valid answer phrases",
-  "choices": {"A": "...", "B": "...", "C": "...", "D": "..."}
+  "choices": {"A": "...", "B": "...", "C": "...", "D": "..."},
+  "crisis_info_type": "situational_awareness | actionable_task",
+  "crisis_info_code": "SA-1 | SA-2 | ... | AT-9 | ..."
 }
 ```
 
 `choices` is only present for Multiple-Choice entries.  
-`groundtruth_answer` is a list of synonyms for Open-Ended entries.
+`groundtruth_answer` is a list of synonyms for Open-Ended entries.  
+`region` is null for entries where geographic origin could not be determined.
 
 ### Statistics
 
