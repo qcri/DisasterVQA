@@ -14,11 +14,11 @@
 
 <br>
 
-<img src="Figure-Sample-Images.png" width="100%"/>
+<img src="figures/sample-images-figure.png" width="100%"/>
 
 <br>
 
-<img src="overall-results-heatmap.png" width="100%"/>
+<img src="figures/overall-results-heatmap.png" width="100%"/>
 
 </div>
 
