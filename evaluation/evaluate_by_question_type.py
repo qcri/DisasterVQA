@@ -6,11 +6,11 @@ Computes for each model:
   - Open-Ended accuracy
   - Multiple-Choice micro precision, recall, and F1
 
-Writes results to a single-sheet Excel file.
+Model predictions are read from the `benchmarking_answers` field of each entry.
 
 Usage:
     python evaluate_by_question_type.py \
-        --input  outputs/judged/all_models_judged.json \
+        --input  dataset/disasterVQA_allmodel_judge_outputs.json \
         --output results/metrics_by_question_type.xlsx
 """
 
@@ -23,15 +23,13 @@ import pandas as pd
 
 def parse_args():
     p = argparse.ArgumentParser(description="Per-model, per-question-type DisasterVQA evaluation.")
-    p.add_argument("-i", "--input", required=True, help="Judged outputs JSON.")
+    p.add_argument("-i", "--input", required=True, help="Judge outputs JSON.")
     p.add_argument("-o", "--output", default="metrics_by_question_type.xlsx", help="Output Excel file.")
     return p.parse_args()
 
 
-def discover_models(sample):
-    reserved = {"id", "image_id", "image_path", "question", "question_type",
-                "disaster_type", "groundtruth_answer", "choices"}
-    return [k for k in sample.keys() if k not in reserved]
+def discover_models(data):
+    return list((data[0].get("benchmarking_answers") or {}).keys())
 
 
 def eval_yes_no(pred, gt):
@@ -68,7 +66,7 @@ def main():
         print("Input must be a non-empty JSON list.", file=sys.stderr)
         sys.exit(1)
 
-    models = discover_models(data[0])
+    models = discover_models(data)
     counts = {
         m: {"yes_total": 0, "yes_correct": 0,
             "open_total": 0, "open_correct": 0,
@@ -79,8 +77,9 @@ def main():
     for rec in data:
         qtype = rec.get("question_type", "").strip().lower()
         gt = rec.get("groundtruth_answer")
+        ba = rec.get("benchmarking_answers") or {}
         for m in models:
-            pred = rec.get(m)
+            pred = ba.get(m)
             c = counts[m]
             if qtype == "yes/no":
                 c["yes_total"] += 1
